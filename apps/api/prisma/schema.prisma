@@ -1,0 +1,109 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password      String
+  name          String
+  role          Role      @default(USER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  activities    Activity[]
+  notifications Notification[]
+  expenses      Expense[]
+}
+
+enum Role {
+  ADMIN
+  LAWYER
+  ACCOUNTANT
+  SECRETARY
+  USER
+}
+
+model Client {
+  id          String    @id @default(uuid())
+  name        String
+  email       String?
+  phone       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  cases       Case[]
+  expenses    Expense[]
+}
+
+model Case {
+  id          String    @id @default(uuid())
+  title       String
+  description String?
+  status      CaseStatus @default(ACTIVE)
+  dueDate     DateTime?
+  clientId    String
+  client      Client    @relation(fields: [clientId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  activities  Activity[]
+  expenses    Expense[]
+}
+
+enum CaseStatus {
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+model Activity {
+  id          String    @id @default(uuid())
+  title       String
+  description String?
+  dueDate     DateTime?
+  status      ActivityStatus @default(PENDING)
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  caseId      String?
+  case        Case?     @relation(fields: [caseId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+enum ActivityStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+model Expense {
+  id          String    @id @default(uuid())
+  amount      Float
+  description String
+  date        DateTime
+  receiptUrl  String?
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  clientId    String?
+  client      Client?   @relation(fields: [clientId], references: [id])
+  caseId      String?
+  case        Case?     @relation(fields: [caseId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Notification {
+  id          String    @id @default(uuid())
+  title       String
+  message     String
+  read        Boolean   @default(false)
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  createdAt   DateTime  @default(now())
+}

@@ -1,0 +1,42 @@
+{
+  "name": "corporativo-system",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "turbo run check-types",
+    "web:dev": "turbo run dev --filter=web",
+    "api:dev": "turbo run dev --filter=api",
+    "web:build": "turbo run build --filter=web",
+    "api:build": "turbo run build --filter=api",
+    "db:generate": "turbo run db:generate --filter=api",
+    "db:migrate": "turbo run db:migrate --filter=api",
+    "db:studio": "turbo run db:studio --filter=api",
+    "start": "turbo run start"
+  },
+  "devDependencies": {
+    "eslint": "^8.48.0",
+    "prettier": "^3.0.3",
+    "turbo": "latest",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "npm@10.2.3",
+  "dependencies": {
+    "@tailwindcss/forms": "^0.5.7",
+    "autoprefixer": "^10.4.16",
+    "chart.js": "^4.4.1",
+    "postcss": "^8.4.32",
+    "recharts": "^2.10.3",
+    "tailwindcss": "^3.3.6"
+  }
+}
